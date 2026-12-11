@@ -2,7 +2,7 @@
 
 Transforma um artigo técnico num **Short de 45 a 60 segundos** (vertical, 1080x1920, em português do Brasil) que explica a ideia central do artigo, com narração, imagens num estilo escolhido, legendas animadas e a descrição pronta para o upload.
 
-Você não precisa saber nada de edição de vídeo: cola o link, aprova o roteiro, escolhe o estilo e assiste ao resultado. Tudo roda na sua máquina, com as suas contas, e cada etapa que custa dinheiro só começa depois da sua aprovação. Custo típico: **US$ 1 a 1,50 por vídeo** ([docs/custos.md](docs/custos.md)).
+Você não precisa saber nada de edição de vídeo: cola o link, aprova o roteiro, escolhe o estilo e assiste ao resultado. Tudo roda na sua máquina, com as suas contas, e cada etapa que custa dinheiro só começa depois da sua aprovação. Custo típico: **US$ 1 a 1,70 por vídeo** ([docs/custos.md](docs/custos.md)).
 
 ## Exemplo
 

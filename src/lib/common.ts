@@ -2,19 +2,9 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { parse as parseEnv } from 'dotenv';
+import { ENV_PATH, ROOT } from './env.js';
 
-export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-// The keys live in the repo's .env (gitignored). VIDEO_ENV_PATH points to another file if you keep them elsewhere.
-export const ENV_PATH = process.env.VIDEO_ENV_PATH ?? join(ROOT, '.env');
-
-// Settings from .env become process.env defaults (an exported shell variable wins), so every step and child
-// process sees the same values: ELEVENLABS_VOICE_ID, TTS_GEMINI_SAMPLE, VIDEO_GUI_PORT, ANTHROPIC_API_KEY...
-if (existsSync(ENV_PATH)) {
-  for (const [key, value] of Object.entries(parseEnv(readFileSync(ENV_PATH)))) {
-    if (process.env[key] === undefined && value.trim()) process.env[key] = value.trim();
-  }
-}
+export { ENV_PATH, ROOT };
 
 export type Keys = { elevenLabs?: string; gemini?: string };
 

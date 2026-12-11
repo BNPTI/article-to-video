@@ -37,7 +37,7 @@
  aprovado → upload manual → links e métricas na GUI
 ```
 
-Tudo roda na máquina de quem usa. Os únicos serviços externos são as contas da própria pessoa: Claude Code (login ou `ANTHROPIC_API_KEY`), ElevenLabs, Gemini e, opcionalmente, Codex.
+Tudo roda na máquina de quem usa. Os únicos serviços externos são as contas da própria pessoa: Claude Code (login ou `ANTHROPIC_API_KEY`), ElevenLabs, Gemini (API, ou a assinatura Google AI pelo Antigravity CLI com a API de reserva) e, opcionalmente, Codex.
 
 ## Estado em arquivos
 
@@ -117,7 +117,7 @@ O seletor "Decisões aplicadas por" na página do vídeo troca entre `gui` e `ag
 | `src/cli/doctor.ts` | verificação do ambiente (`pnpm run doctor`) |
 | `src/steps/` | uma etapa por arquivo, cada uma roda sozinha (`pnpm script <slug>` etc.) |
 | `src/lib/state.ts` | estado, portões, lock e quem aguarda |
-| `src/lib/claude.ts`, `codex.ts`, `gemini.ts`, `second-opinion.ts` | chamadas aos modelos |
+| `src/lib/claude.ts`, `codex.ts`, `gemini.ts`, `antigravity.ts`, `second-opinion.ts` | chamadas aos modelos |
 | `src/remotion/` | a composição do vídeo (layout, legendas, palavras-chave, efeitos) |
 | `gui/server.ts`, `gui/client/` | a GUI local (Node `http` + React empacotado pelo esbuild na subida) |
 | `presets/` | presets de imagem e legenda, glossário pt-BR e prévias |

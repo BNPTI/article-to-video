@@ -3,6 +3,8 @@
 import { claudeJson } from './claude.js';
 import { codexJson } from './codex.js';
 import { hasCommand, loadKeys } from './common.js';
+import { agyAvailable, agyJson } from './antigravity.js';
+import { GEMINI_TEXT } from '../config.js';
 import { geminiJson } from './gemini.js';
 
 export type Reviewer = 'codex' | 'gemini' | 'claude';
@@ -21,7 +23,7 @@ export async function codexAvailable(): Promise<boolean> {
 export async function availableReviewers(): Promise<Reviewer[]> {
   const list: Reviewer[] = [];
   if (await codexAvailable()) list.push('codex');
-  if (loadKeys().gemini) list.push('gemini');
+  if (loadKeys().gemini || (GEMINI_TEXT.provider === 'antigravity' && (await agyAvailable()))) list.push('gemini');
   return list;
 }
 
@@ -34,6 +36,15 @@ export async function askReviewer<T>(reviewer: Reviewer, prompt: string, schema:
     return { data: r.data, reviewer, model: r.model, costUsd: 0, apiEquivalentUsd: 0, tokens: r.tokens };
   }
   if (reviewer === 'gemini') {
+    // Subscription first when configured (Antigravity); the paid API is the fallback.
+    if (GEMINI_TEXT.provider === 'antigravity' && (await agyAvailable())) {
+      try {
+        const r = await agyJson<T>(prompt, schema);
+        return { data: r.data, reviewer, model: r.model, costUsd: 0, apiEquivalentUsd: 0 };
+      } catch (error) {
+        console.log(`[gemini] Antigravity falhou (${(error as Error).message.slice(0, 160)}); usando a API Gemini`);
+      }
+    }
     const key = loadKeys().gemini;
     if (!key) throw new Error('GEMINI_API_KEY ausente');
     const r = await geminiJson<T>(key, prompt, schema);

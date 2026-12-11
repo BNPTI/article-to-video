@@ -93,7 +93,8 @@ else {
   }
 }
 
-if (!keys.gemini) add('aviso', 'Gemini', 'GEMINI_API_KEY vazia: imagens viram ilustrações SVG do Claude e a revisão de idioma perde um revisor');
+if (!keys.gemini && IMAGE.provider === 'antigravity') add('aviso', 'Gemini', 'GEMINI_API_KEY vazia: imagens só pelo Antigravity, sem a API de reserva');
+else if (!keys.gemini) add('aviso', 'Gemini', 'GEMINI_API_KEY vazia: imagens viram ilustrações SVG do Claude e a revisão de idioma perde um revisor');
 else if (quick) add('aviso', 'Gemini', 'chave presente; não testada (--rapido)');
 else {
   const models = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000', { headers: { 'x-goog-api-key': keys.gemini } }).catch(() => null);
@@ -121,6 +122,29 @@ if (!codex) add('aviso', 'Codex (opcional)', 'não instalado: a checagem de fato
 else {
   const { codexAvailable } = await import('../lib/second-opinion.js');
   (await codexAvailable()) ? add('ok', 'Codex (opcional)', `${codex}, logado`) : add('aviso', 'Codex (opcional)', `${codex} sem login: rode "codex login" ou ignore`);
+}
+
+// Antigravity CLI (optional): Nano Banana and Gemini text on a Google AI subscription instead of the paid API.
+{
+  const { agyBin, agyJson } = await import('../lib/antigravity.js');
+  const { GEMINI_TEXT } = await import('../config.js');
+  const bin = await agyBin();
+  const wanted = [IMAGE.provider === 'antigravity' ? 'imagens' : '', GEMINI_TEXT.provider === 'antigravity' ? 'texto' : ''].filter(Boolean);
+  const agyVersion = bin ? await version(bin) : null;
+  if (!wanted.length) {
+    add('ok', 'Antigravity (opcional)', bin ? `${agyVersion} encontrado; para usar a assinatura Google AI, ponha VIDEO_IMAGE_PROVIDER=antigravity no .env (docs/setup.md)` : 'não usado (padrão: API do Gemini)');
+  } else if (!bin) {
+    add('aviso', 'Antigravity (opcional)', `${wanted.join(' e ')} pedidos via Antigravity, mas o agy não foi encontrado: o pipeline usa a API do Gemini`);
+  } else if (quick) {
+    add('aviso', 'Antigravity (opcional)', `${agyVersion} para ${wanted.join(' e ')}; login não testado (--rapido)`);
+  } else {
+    try {
+      await agyJson<{ ok: boolean }>('Answer ok=true.', { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] });
+      add('ok', 'Antigravity (opcional)', `${agyVersion} logado; ${wanted.join(' e ')} pela assinatura (imagem 40 a 90 s cada), com a API do Gemini de reserva`);
+    } catch (error) {
+      add('aviso', 'Antigravity (opcional)', `${agyVersion} não respondeu: rode "agy" uma vez e faça login com a conta Google da assinatura (${(error as Error).message.slice(0, 120)}). Até lá, a API do Gemini é usada.`);
+    }
+  }
 }
 
 const { ocrEngine } = await import('../lib/ocr.js');

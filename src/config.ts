@@ -1,3 +1,5 @@
+import './lib/env.js'; // .env first: the settings below read process.env
+
 // Production defaults. Taste decisions already made for this pipeline (see docs/estilo.md):
 // ElevenLabs voice at 1.1x, no background music, no channel name or title anywhere in the video,
 // visual identity from the versioned presets in presets/ (image and caption), chosen per video at the style gate.
@@ -40,12 +42,19 @@ export const PRICES = {
 
 // Second opinions (fact-check and language review) through the Gemini API. Price estimate per 1M tokens.
 export const GEMINI_TEXT = {
+  // 'api' (default) = paid Gemini API with GEMINI_API_KEY. 'antigravity' = Gemini through the Antigravity CLI on a
+  // Google AI subscription (no API cost), falling back to the API when it fails. See docs/setup.md.
+  provider: (process.env.VIDEO_TEXT_PROVIDER === 'antigravity' ? 'antigravity' : 'api') as 'antigravity' | 'api',
   models: ['gemini-3.1-pro-preview', 'gemini-2.5-pro', 'gemini-2.5-flash'],
   pricePerMTokens: { input: 2, output: 12 },
   visionModel: 'gemini-2.5-flash',
 };
 
 export const IMAGE = {
+  // 'api' (default) = paid Gemini API (~10 s per image). 'antigravity' = Nano Banana through the Antigravity CLI on a
+  // Google AI subscription (40-90 s per image, subscription quota, no API cost), falling back to the API when it fails.
+  provider: (process.env.VIDEO_IMAGE_PROVIDER === 'antigravity' ? 'antigravity' : 'api') as 'antigravity' | 'api',
+  antigravityConcurrency: 3,
   geminiModel: 'gemini-3.1-flash-image', // "Nano Banana 2"
 };
 

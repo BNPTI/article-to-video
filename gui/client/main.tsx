@@ -229,8 +229,10 @@ function Banner({ v, reload }: { v: VideoDetail; reload: () => void }) {
   } else if (v.running) {
     body = (
       <Alert tone="info">
-        <span className="spinner" aria-hidden="true" /> <strong>Pipeline trabalhando:</strong> {v.progress?.message ?? `pnpm video ${v.running.command.join(' ')}`}
-        <span className="small muted"> · desde {dateTime(v.running.since)}</span>
+        <div>
+          <span className="spinner" aria-hidden="true" /> <strong>Pipeline trabalhando:</strong> {v.progress?.message ?? `pnpm video ${v.running.command.join(' ')}`}
+          <span className="small"> · desde {dateTime(v.running.since)}</span>
+        </div>
       </Alert>
     );
   } else if (v.waiting && v.decisionPending) {
@@ -263,6 +265,9 @@ function Banner({ v, reload }: { v: VideoDetail; reload: () => void }) {
     body = (
       <Alert tone="warning">
         <strong>Sua vez:</strong> {v.waiting === 'roteiro' ? 'revise e aprove o roteiro.' : v.waiting === 'presets' ? 'escolha o estilo das imagens e do texto.' : 'assista e aprove o vídeo.'}
+        {v.controller === 'agente' && (
+          <span className="small">{v.waiter ? ' O Claude Code está aguardando e aplica assim que você decidir.' : ' Nenhum agente está aguardando agora: depois de decidir, aplique pela GUI ou peça ao Claude Code.'}</span>
+        )}
       </Alert>
     );
   } else if (v.phase !== 'concluido') {
@@ -370,7 +375,8 @@ function DetailPage({ slug, go, catalog, initialStep }: { slug: string; go: (to:
       ),
     [v?.controller, slug],
   );
-  if (error && !v) return <Alert tone="danger">{error}</Alert>;
+  // A video created a second ago has no state.json yet: the pipeline is starting.
+  if (error && !v) return /não encontrado/.test(error) ? <p className="page muted">Preparando o vídeo…</p> : <div className="page"><Alert tone="danger">{error}</Alert></div>;
   if (!v) return <p className="page muted">Carregando…</p>;
   return (
     <div className="page stack-lg">

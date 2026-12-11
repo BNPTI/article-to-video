@@ -76,6 +76,16 @@ A voz padrão é a "Matheus" (pt-BR, masculina) da biblioteca de vozes. Para usa
 
 Sem a chave do Gemini o pipeline ainda roda: as imagens viram ilustrações vetoriais desenhadas pelo Claude (bem mais simples) e a revisão de idioma perde um revisor.
 
+### Alternativa: imagens e Gemini pela assinatura Google AI (Antigravity)
+
+Se você tem uma assinatura Google AI (Pro ou Ultra), dá para gerar as imagens e rodar o revisor Gemini **dentro da cota da assinatura**, sem pagar a API, pelo [Antigravity CLI](https://antigravity.google) (`agy`):
+
+1. Instale o Antigravity CLI pelo site oficial e rode `agy` uma vez para entrar com a conta Google da assinatura.
+2. No `.env`: `VIDEO_IMAGE_PROVIDER=antigravity` (imagens) e/ou `VIDEO_TEXT_PROVIDER=antigravity` (revisor Gemini).
+3. `pnpm run doctor` confere se o `agy` responde.
+
+A troca: cada imagem leva **40 a 90 s** pelo Antigravity contra **~10 s** pela API (o vídeo inteiro, umas 12 imagens com 3 em paralelo, passa de ~1 para 3 a 6 minutos), e a geração consome a cota diária de imagens da assinatura. Qualquer falha (cota esgotada, login expirado) cai na API paga para aquela imagem, se a `GEMINI_API_KEY` estiver configurada; o relatório mostra quantas imagens foram por cada caminho. O padrão continua `api`, a opção que funciona com uma chave só.
+
 ## 7. Codex (opcional)
 
 Se você tem ChatGPT Plus/Pro/Team, o Codex vira o checador de fatos (um modelo diferente do roteirista é o melhor checador) e um terceiro revisor de idioma, sem custo extra:
@@ -95,7 +105,7 @@ pnpm run doctor
 
 > É `pnpm run doctor`, com `run`: `pnpm doctor` sozinho é um comando do próprio pnpm.
 
-Ele confere Node, pnpm, ffmpeg, o login do Claude (com uma chamada mínima), a chave e a voz do ElevenLabs (sintetiza "Olá.", 4 créditos), a chave e o modelo de imagem do Gemini, o Codex, o OCR, baixa o Chrome headless do Remotion (~140 MB, uma vez só) e vê se a porta da GUI está livre. Cada item que falta vem com o que fazer.
+Ele confere Node, pnpm, ffmpeg, o login do Claude (com uma chamada mínima), a chave e a voz do ElevenLabs (sintetiza "Olá.", 4 créditos), a chave e o modelo de imagem do Gemini, o Codex, o Antigravity (se configurado), o OCR, baixa o Chrome headless do Remotion (~140 MB, uma vez só) e vê se a porta da GUI está livre. Cada item que falta vem com o que fazer.
 
 - `pnpm run doctor --rapido`: não usa as contas (só confere instalação e chaves presentes).
 - `pnpm run doctor --completo`: gera também uma imagem de teste no Gemini (~US$ 0,07) para provar que o faturamento está ativo.
@@ -119,4 +129,7 @@ Cole o link de um artigo em **Novo vídeo** e siga a página. Ou peça ao Claude
 | `VIDEO_GUI_PORT` | não | porta da GUI (padrão 4747) |
 | `VIDEO_SEM_CODEX` | não | `1` ignora o Codex mesmo instalado |
 | `TTS_GEMINI_SAMPLE` | não | `1` grava também uma amostra de voz do Gemini TTS para comparar |
+| `VIDEO_IMAGE_PROVIDER` | não | `api` (padrão) ou `antigravity` (assinatura Google AI, com a API de reserva) |
+| `VIDEO_TEXT_PROVIDER` | não | `api` (padrão) ou `antigravity` para o revisor Gemini |
+| `AGY_BIN` | não | caminho do `agy`, se não estiver no PATH nem em `~/.local/bin` |
 | `VIDEO_ENV_PATH` | não | (no shell) usar um `.env` em outro lugar |

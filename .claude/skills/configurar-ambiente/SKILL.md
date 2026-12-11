@@ -1,6 +1,6 @@
 ---
 name: configurar-ambiente
-description: Acompanha a pessoa no setup do article-to-video do zero (Node, pnpm, ffmpeg, Claude Code, chaves do ElevenLabs e do Gemini, Codex opcional) até o pnpm run doctor ficar todo OK. Use quando alguém disser "configura o ambiente", "acabei de clonar", "o doctor falhou", "como crio a chave do ElevenLabs/Gemini" ou quando o novo-video parar por falta de setup.
+description: Acompanha a pessoa no setup do article-to-video do zero (Node, pnpm, ffmpeg, Claude Code, chaves do ElevenLabs e do Gemini, Codex e Antigravity opcionais) até o pnpm run doctor ficar todo OK. Use quando alguém disser "configura o ambiente", "acabei de clonar", "o doctor falhou", "como crio a chave do ElevenLabs/Gemini" ou quando o novo-video parar por falta de setup.
 ---
 
 # Configurar o ambiente

@@ -10,6 +10,7 @@ import { IMAGE, PRICES, STYLE } from '../config.js';
 import { claudeJson } from '../lib/claude.js';
 import { loadKeys, log, outDir, pool, readJson, recordMetric, slugArg, timed, writeJson, isMain } from '../lib/common.js';
 import { imageStyleBlock, presetsFor } from '../lib/presets.js';
+import { agyAvailable, agyImage } from '../lib/antigravity.js';
 import { geminiImage } from '../lib/gemini.js';
 import { textIn } from '../lib/ocr.js';
 import { hasSeams } from '../lib/seams.js';
@@ -90,15 +91,19 @@ export async function makeVisuals(slug: string, onlyIds?: string[]): Promise<Vis
   let seamRetries = 0;
   let textRetries = 0;
   const ocrEngines = new Set<string>();
+  let agyGenerations = 0;
+  let agyFailures = 0;
+  const useAgy = IMAGE.provider === 'antigravity' && (await agyAvailable());
+  const canPaint = Boolean(keys.gemini) || useAgy;
 
   const jobs = script.scenes.filter((scene) => scene.inShortCut !== false).flatMap((scene) =>
     scene.beats.map((beat, index) => ({ scene, beat, index })).filter(({ beat }) => beat.visual === 'new' || beat.visual === 'diagram'),
   );
 
   const { value, seconds, startedAt } = await timed(() =>
-    pool(jobs, 4, async ({ scene, beat, index }): Promise<Visual> => {
+    pool(jobs, useAgy ? IMAGE.antigravityConcurrency : 4, async ({ scene, beat, index }): Promise<Visual> => {
       const id = `${scene.id}-b${index}`;
-      const style = keys.gemini ? `${preset.id}:${preset.prompt}` : STYLE.illustrationBrief;
+      const style = canPaint ? `${preset.id}:${preset.prompt}` : STYLE.illustrationBrief;
       // Reuse a visual only when its brief and the style did not change (lets a review redo only what it names).
       const hash = createHash('sha1').update(JSON.stringify([beat.visual, beat.imagePrompt, beat.diagramBrief, style])).digest('hex').slice(0, 12);
       const cached = previous.get(id);
@@ -113,7 +118,7 @@ export async function makeVisuals(slug: string, onlyIds?: string[]): Promise<Vis
         writeFileSync(join(dir, `${id}.svg`), svg);
         return { id, sceneId: scene.id, beat: index, kind: 'diagram', file: `05-visuals/${id}.svg`, provider: 'claude -p (SVG)', fallback: false, hash };
       }
-      if (keys.gemini) {
+      if (canPaint) {
         const prompt = `${imageStyleBlock(preset)}
 Every image shows the scene's idea through ONE clear visual metaphor. Anonymous people only (back, hands, silhouettes or out of focus), no identifiable faces, no celebrities, no robots or mascots.
 
@@ -127,8 +132,22 @@ Absolutely no text, letters, numbers, labels, logos or watermarks.`;
           try {
             // 3:4 from the start: at 9:16 the model often pastes a landscape picture inside the frame (hard or
             // blurred bands the detector can miss). The renderer crops 3:4 to 9:16 and pans across it.
-            file = await geminiImage(keys.gemini, prompt, join(dir, id), '3:4');
-            costUsd += PRICES.geminiImagePerImage;
+            let viaAgy = false;
+            if (useAgy) {
+              try {
+                file = await agyImage(prompt, join(dir, id), '3:4');
+                agyGenerations++;
+                viaAgy = true;
+              } catch (error) {
+                agyFailures++;
+                log('visuals', `${id}: Antigravity falhou (${(error as Error).message.slice(0, 160)})${keys.gemini ? '; usando a API Gemini' : ''}`);
+                if (!keys.gemini) throw error;
+              }
+            }
+            if (!viaAgy) {
+              file = await geminiImage(keys.gemini!, prompt, join(dir, id), '3:4');
+              costUsd += PRICES.geminiImagePerImage;
+            }
             const ocr = await textIn(file);
             costUsd += ocr.costUsd;
             ocrEngines.add(ocr.engine);
@@ -145,7 +164,7 @@ Absolutely no text, letters, numbers, labels, logos or watermarks.`;
             if (attempt === 4 && !file) throw error;
           }
         }
-        return { id, sceneId: scene.id, beat: index, kind: 'photo', file: `05-visuals/${file.split('/').pop()}`, provider: `Gemini ${IMAGE.geminiModel}`, fallback: false, hash, qa };
+        return { id, sceneId: scene.id, beat: index, kind: 'photo', file: `05-visuals/${file.split('/').pop()}`, provider: useAgy ? 'Antigravity (assinatura Google AI)' : `Gemini ${IMAGE.geminiModel} (API)`, fallback: false, hash, qa };
       }
       const { svg, usd, model: m } = await claudeSvg(illustrationPrompt(beat));
       apiEquivalentUsd += usd;
@@ -172,7 +191,7 @@ Absolutely no text, letters, numbers, labels, logos or watermarks.`;
   }
 
   const photos = value.filter((v) => v.kind !== 'diagram');
-  const generatedNow = costUsd / PRICES.geminiImagePerImage;
+  const generatedNow = costUsd / PRICES.geminiImagePerImage + agyGenerations;
   const spentNow = costUsd;
   // costUsd stays what this run was charged; the value of cached images is only noted.
   const cachedValue = keys.gemini ? photos.filter((v) => v.kind === 'photo').length * PRICES.geminiImagePerImage - spentNow : 0;
@@ -180,13 +199,14 @@ Absolutely no text, letters, numbers, labels, logos or watermarks.`;
     `${photos.length} imagens, ${value.length - photos.length} diagramas SVG (${Math.round(generatedNow)} gerações nesta rodada; ${cachedValue > 0.001 ? `imagens reaproveitadas do cache valem ~US$ ${cachedValue.toFixed(2)}, já pagas antes` : 'nada veio do cache'})`,
     `${seamRetries} imagem(ns) refeita(s) por defeito de faixa/colagem detectado automaticamente`,
     `${textRetries} imagem(ns) refeita(s) por texto pintado na imagem (OCR: ${[...ocrEngines].join(', ') || 'não rodou'})`,
+    `provedor de imagem: ${useAgy ? `Antigravity (assinatura): ${agyGenerations} geração(ões) sem custo de API, ${agyFailures} falha(s) caíram na API` : 'API Gemini'}`,
   ];
   if (photos.some((v) => v.fallback)) notes.unshift('FALLBACK: GEMINI_API_KEY ausente; imagens desenhadas pelo Claude como SVG.');
   recordMetric(slug, {
     step: '05-visuals',
     startedAt,
     seconds,
-    provider: keys.gemini ? `Gemini ${IMAGE.geminiModel} (preset ${preset.id}) + claude -p (diagramas)` : `claude -p (${model || 'claude'}, SVG)`,
+    provider: canPaint ? `${useAgy ? 'Antigravity/Nano Banana (assinatura)' : `Gemini ${IMAGE.geminiModel} (API)`} (preset ${preset.id}) + claude -p (diagramas)` : `claude -p (${model || 'claude'}, SVG)`,
     fallback: photos.some((v) => v.fallback),
     costUsd,
     apiEquivalentUsd,
