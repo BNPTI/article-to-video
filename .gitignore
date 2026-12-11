@@ -1,4 +1,8 @@
 node_modules/
 out/
-.env
 .cache/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

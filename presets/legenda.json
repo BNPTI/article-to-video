@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "presets": [
+    {
+      "id": "impacto",
+      "nome": "Impacto",
+      "descricao": "Inter Black em caixa alta, contorno preto grosso, palavra-chave em âmbar, keyword com pop e leve rotação sobre barra colorida.",
+      "fonte": "Inter",
+      "peso": 900,
+      "caixaAlta": true,
+      "destaque": "#FFB547",
+      "barraKeyword": "#FF6B81",
+      "animacaoKeyword": "pop",
+      "estiloLegenda": "contorno"
+    },
+    {
+      "id": "caixa-limpa",
+      "nome": "Caixa limpa",
+      "descricao": "Montserrat ExtraBold em caixa branca arredondada com texto escuro; keyword sobe deslizando. Lê bem sobre qualquer imagem.",
+      "fonte": "Montserrat",
+      "peso": 800,
+      "caixaAlta": false,
+      "destaque": "#2563EB",
+      "barraKeyword": "#FACC15",
+      "animacaoKeyword": "slide-up",
+      "estiloLegenda": "caixa-clara"
+    },
+    {
+      "id": "manchete",
+      "nome": "Manchete condensada",
+      "descricao": "Bebas Neue alta e condensada, legenda com sombra difusa, keyword entra com zoom e desfoque. Tom de chamada de jornal.",
+      "fonte": "Bebas Neue",
+      "peso": 400,
+      "caixaAlta": true,
+      "destaque": "#22D3EE",
+      "barraKeyword": "#F43F5E",
+      "animacaoKeyword": "zoom-blur",
+      "estiloLegenda": "sombra"
+    },
+    {
+      "id": "editorial-serifa",
+      "nome": "Editorial com serifa",
+      "descricao": "Keyword em DM Serif Display (elegante), legenda em Inter Bold com faixa escura translúcida; keyword aparece letra a letra.",
+      "fonte": "DM Serif Display",
+      "fonteLegenda": "Inter",
+      "peso": 400,
+      "pesoLegenda": 700,
+      "caixaAlta": false,
+      "destaque": "#F59E0B",
+      "barraKeyword": "#F59E0B",
+      "animacaoKeyword": "typewriter",
+      "estiloLegenda": "faixa-escura"
+    }
+  ],
+  "padrao": "impacto"
+}

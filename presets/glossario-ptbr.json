@@ -1,0 +1,499 @@
+{
+  "version": 2,
+  "updated": "2026-12-11",
+  "descricao": "Como a comunidade dev brasileira fala de fato. Usado pela etapa de revisão de idioma (src/steps/03b-idioma.ts) e pelo prompt do roteiro. Regra geral: jargão que o time usa em inglês fica em inglês; expressão idiomática em inglês vira o equivalente que um dev brasileiro diria, nunca a tradução literal.",
+  "manterEmIngles": [
+    {
+      "termo": "PR / pull request",
+      "uso": "subir um PR, abrir PR, PR parado na fila",
+      "evitar": "pedido de puxada, solicitação de mesclagem"
+    },
+    {
+      "termo": "review / code review",
+      "uso": "pedir review, fazer code review, o review travou",
+      "evitar": "revisão de código (aceitável em texto formal, soa duro na fala)"
+    },
+    {
+      "termo": "merge",
+      "uso": "fazer o merge, mergear",
+      "evitar": "mesclar"
+    },
+    {
+      "termo": "commit",
+      "uso": "commitar, fazer commit",
+      "evitar": "confirmar, cometer"
+    },
+    {
+      "termo": "deploy",
+      "uso": "dar deploy, subir para produção",
+      "evitar": "implantar (só em texto corporativo)"
+    },
+    {
+      "termo": "rollback / revert",
+      "uso": "dar rollback, reverter o PR",
+      "evitar": "reversão"
+    },
+    {
+      "termo": "bug",
+      "uso": "deu bug, bugou",
+      "evitar": "defeito, erro de programação"
+    },
+    {
+      "termo": "pipeline",
+      "uso": "o pipeline quebrou",
+      "evitar": "esteira (só se o time usa)"
+    },
+    {
+      "termo": "prompt / system prompt",
+      "uso": "escrever o prompt, o system prompt",
+      "evitar": "instrução de sistema, comando"
+    },
+    {
+      "termo": "agente / agente de IA",
+      "uso": "o agente, agentes de código",
+      "evitar": "agente autônomo inteligente"
+    },
+    {
+      "termo": "harness",
+      "uso": "o harness do agente (explicado na primeira vez: tudo o que fica em volta do modelo)",
+      "evitar": "arreio, chicote"
+    },
+    {
+      "termo": "LGTM",
+      "uso": "dar LGTM",
+      "evitar": "parece bom para mim"
+    },
+    {
+      "termo": "token",
+      "uso": "gastar tokens, orçamento de tokens",
+      "evitar": "ficha"
+    },
+    {
+      "termo": "benchmark / eval",
+      "uso": "no benchmark, no eval interno",
+      "evitar": "avaliação comparativa"
+    },
+    {
+      "termo": "feature / release",
+      "uso": "a feature nova, a release",
+      "evitar": "funcionalidade (aceitável), lançamento"
+    },
+    {
+      "termo": "repo / repositório",
+      "uso": "no repo, nos repositórios",
+      "evitar": "depósito"
+    },
+    {
+      "termo": "deadline",
+      "uso": "o deadline, o prazo",
+      "evitar": "linha da morte"
+    },
+    {
+      "termo": "Claude Code, Codex, MCP, CLI",
+      "uso": "nomes de produto e sigla ficam como estão",
+      "evitar": "traduzir nome de produto"
+    }
+  ],
+  "expressoes": [
+    {
+      "en": "rubber-stamp a PR / approve without reading",
+      "evitar": [
+        "carimbar PR",
+        "carimbar aprovação"
+      ],
+      "natural": [
+        "dar LGTM sem ler",
+        "aprovar no automático",
+        "aprovar só pra destravar o colega"
+      ]
+    },
+    {
+      "en": "the bottleneck is humans",
+      "evitar": [
+        "gente segue sendo o limite",
+        "gente é o gargalo"
+      ],
+      "natural": [
+        "o gargalo continua sendo as pessoas",
+        "a revisão humana vira o gargalo"
+      ]
+    },
+    {
+      "en": "human in the loop / needs a human",
+      "evitar": [
+        "precisa de humano",
+        "gente continua obrigatória"
+      ],
+      "natural": [
+        "precisa de alguém revisar",
+        "ainda passa por uma pessoa",
+        "revisão humana continua obrigatória"
+      ]
+    },
+    {
+      "en": "ship / ship it",
+      "evitar": [
+        "enviar",
+        "despachar"
+      ],
+      "natural": [
+        "colocar no ar",
+        "subir para produção",
+        "entregar"
+      ]
+    },
+    {
+      "en": "doubled every 45 days",
+      "evitar": [
+        "dobravam a cada uns 45 dias"
+      ],
+      "natural": [
+        "dobravam a cada 45 dias",
+        "dobravam mais ou menos a cada 45 dias"
+      ]
+    },
+    {
+      "en": "goldilocks zone",
+      "evitar": [
+        "zona cachinhos dourados"
+      ],
+      "natural": [
+        "o ponto certo",
+        "a medida certa"
+      ]
+    },
+    {
+      "en": "get out of the way",
+      "evitar": [
+        "sair do caminho do Claude"
+      ],
+      "natural": [
+        "deixar o modelo trabalhar",
+        "parar de atrapalhar o modelo"
+      ]
+    },
+    {
+      "en": "double-check your work",
+      "evitar": [
+        "cheque duplo"
+      ],
+      "natural": [
+        "confere de novo",
+        "revisa antes de entregar"
+      ]
+    },
+    {
+      "en": "fix forward",
+      "evitar": [
+        "consertar para frente"
+      ],
+      "natural": [
+        "corrigir em cima, sem reverter"
+      ]
+    },
+    {
+      "en": "flag (a change) as risky",
+      "evitar": [
+        "bandeirar"
+      ],
+      "natural": [
+        "marcar como arriscada",
+        "sinalizar"
+      ]
+    },
+    {
+      "en": "unblock a teammate",
+      "evitar": [
+        "desbloquear o colega"
+      ],
+      "natural": [
+        "destravar o PR do colega"
+      ]
+    },
+    {
+      "en": "hand-off notes",
+      "evitar": [
+        "notas de entrega de mão"
+      ],
+      "natural": [
+        "notas de passagem",
+        "deixar anotado pra quem continuar"
+      ]
+    }
+  ],
+  "numeros": [
+    "Nunca 'uns' colado em número ('uns 45 dias', 'uns 23%'): diga o número direto, ou 'quase', 'cerca de', 'mais de' quando a aproximação importa.",
+    "Prefira o número concreto do artigo ('de 4,9 para 1,6') a frações vagas ('uns dois terços').",
+    "Decimais com vírgula (4,9), milhar com ponto (1.000), porcentagem colada (23%)."
+  ],
+  "fontes": [
+    "https://www.alura.com.br/podcast/hipsterstech-pull-requests-e-code-review-na-era-dos-agentes-de-desenvolvimento-hipsters-ponto-tech-523-a10092",
+    "https://www.alura.com.br/podcast/coding-agents-na-pratica-claude-code-cursor-e-cia-hipsters-ponto-tech-511-a10028",
+    "https://www.dio.me/articles/termos-do-mundo-dev",
+    "https://www.dio.me/articles/palavras-em-ingles-que-voce-precisa-saber-em-reunioes-com-gringos",
+    "https://www.tabnews.com.br/LukeMe/peca-para-um-programador-revisar-10-linhas-de-codigo-e-ele-vai-achar-10-problemas",
+    "https://speakerdeck.com/vclementino/piramide-de-code-review",
+    "https://hostgator.com.br/blog/100-termos-programacao/"
+  ],
+  "pronunciaDescricao": "Como cada termo em inglês ou sigla é FALADO por um dev brasileiro. A legenda e o texto na tela mantêm a grafia normal; o texto enviado ao TTS usa a forma falada (substituição no texto, que funciona em qualquer plano do ElevenLabs, sem dicionário de pronúncia). confianca: alta = forma consagrada ou testada (whisper reconhece o termo no áudio gerado); media = forma comum com variação entre times; baixa = dúvida, o revisor ouve a amostra antes.",
+  "pronuncia": [
+    {
+      "termo": "LGTM",
+      "fala": "lúks gud tu mi",
+      "avaliacao": "brasileiro fala a frase, nunca soletra; testado: whisper ouve \"looks good to me\"",
+      "confianca": "alta"
+    },
+    {
+      "termo": "PRs",
+      "fala": "pê érres",
+      "avaliacao": "forma mais comum em times brasileiros",
+      "confianca": "alta"
+    },
+    {
+      "termo": "PR",
+      "fala": "pê érre",
+      "avaliacao": "testado: whisper ouve \"PR\"",
+      "confianca": "alta"
+    },
+    {
+      "termo": "pull requests",
+      "fala": "pul riquésts",
+      "avaliacao": "usado quando não se abrevia",
+      "confianca": "media"
+    },
+    {
+      "termo": "pull request",
+      "fala": "pul riquést",
+      "avaliacao": "usado quando não se abrevia",
+      "confianca": "media"
+    },
+    {
+      "termo": "deploy",
+      "fala": "deplói",
+      "avaliacao": "testado: whisper ouve \"deploy\"",
+      "confianca": "alta"
+    },
+    {
+      "termo": "merge",
+      "fala": "mérdji",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "mergeados",
+      "fala": "merdjiádos",
+      "avaliacao": "verbo aportuguesado, comum na fala",
+      "confianca": "media"
+    },
+    {
+      "termo": "commit",
+      "fala": "comíti",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "code review",
+      "fala": "côud riviú",
+      "avaliacao": "também se diz só \"review\"",
+      "confianca": "media"
+    },
+    {
+      "termo": "review",
+      "fala": "riviú",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "reverts",
+      "fala": "rivérts",
+      "avaliacao": "varia entre \"rivért\" e \"revert\" com r de português",
+      "confianca": "media"
+    },
+    {
+      "termo": "revert",
+      "fala": "rivért",
+      "avaliacao": "varia entre times",
+      "confianca": "media"
+    },
+    {
+      "termo": "rollback",
+      "fala": "rôlbéque",
+      "avaliacao": "forma comum",
+      "confianca": "media"
+    },
+    {
+      "termo": "fix-forwards",
+      "fala": "fícs fórwards",
+      "avaliacao": "termo raro em pt-BR; melhor evitar no roteiro",
+      "confianca": "baixa"
+    },
+    {
+      "termo": "fix-forward",
+      "fala": "fícs fórward",
+      "avaliacao": "termo raro em pt-BR; melhor evitar no roteiro",
+      "confianca": "baixa"
+    },
+    {
+      "termo": "eval",
+      "fala": "iváu",
+      "avaliacao": "uns dizem \"iváu\", outros \"avaliação\"; prefira \"avaliação\" no roteiro",
+      "confianca": "baixa"
+    },
+    {
+      "termo": "system prompt",
+      "fala": "sístem prômpt",
+      "avaliacao": "forma comum",
+      "confianca": "media"
+    },
+    {
+      "termo": "prompt",
+      "fala": "prômpt",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "tokens",
+      "fala": "tôkens",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "token",
+      "fala": "tôken",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "harness",
+      "fala": "rárness",
+      "avaliacao": "termo novo; h aspirado como r de português",
+      "confianca": "media"
+    },
+    {
+      "termo": "benchmark",
+      "fala": "bêntchmark",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "Claude Code",
+      "fala": "Clód Côud",
+      "avaliacao": "nome de produto",
+      "confianca": "alta"
+    },
+    {
+      "termo": "Claude",
+      "fala": "Clód",
+      "avaliacao": "nome de produto; brasileiro não fala \"Cláudi\"",
+      "confianca": "alta"
+    },
+    {
+      "termo": "Anthropic",
+      "fala": "Antrópic",
+      "avaliacao": "variação \"Ântropic\"; \"Antrópic\" é a mais ouvida",
+      "confianca": "media"
+    },
+    {
+      "termo": "Opus",
+      "fala": "Ópus",
+      "avaliacao": "nome de modelo",
+      "confianca": "alta"
+    },
+    {
+      "termo": "Fable",
+      "fala": "Fêibol",
+      "avaliacao": "nome de modelo, pouco falado ainda",
+      "confianca": "media"
+    },
+    {
+      "termo": "Codex",
+      "fala": "Códex",
+      "avaliacao": "nome de produto",
+      "confianca": "alta"
+    },
+    {
+      "termo": "SQL",
+      "fala": "ésse quê éle",
+      "avaliacao": "em pt-BR soletra-se; \"síquel\" é minoria",
+      "confianca": "alta"
+    },
+    {
+      "termo": "git",
+      "fala": "guít",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "LLM",
+      "fala": "éle éle eme",
+      "avaliacao": "sigla soletrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "API",
+      "fala": "a pê í",
+      "avaliacao": "sigla soletrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "CLI",
+      "fala": "cê éle í",
+      "avaliacao": "sigla soletrada",
+      "confianca": "media"
+    },
+    {
+      "termo": "MCP",
+      "fala": "eme cê pê",
+      "avaliacao": "sigla soletrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "bug",
+      "fala": "bâgui",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "feature",
+      "fala": "fítcher",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "tickets",
+      "fala": "tíquets",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "ticket",
+      "fala": "tíquet",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "Slack",
+      "fala": "Islék",
+      "avaliacao": "nome de produto",
+      "confianca": "media"
+    },
+    {
+      "termo": "apps",
+      "fala": "éps",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "app",
+      "fala": "ép",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    },
+    {
+      "termo": "pipeline",
+      "fala": "páiplain",
+      "avaliacao": "forma consagrada",
+      "confianca": "alta"
+    }
+  ]
+}

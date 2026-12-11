@@ -1,0 +1,71 @@
+{
+  "generated": {
+    "imagem-low-poly": {
+      "at": "2026-12-11T17:01:21.716Z",
+      "attempts": 2,
+      "costUsd": 0.134,
+      "catalogVersion": 1
+    },
+    "imagem-ilustracao-editorial": {
+      "at": "2026-12-11T17:01:31.353Z",
+      "attempts": 1,
+      "costUsd": 0.067,
+      "catalogVersion": 1
+    },
+    "imagem-papercraft": {
+      "at": "2026-12-11T17:01:40.234Z",
+      "attempts": 1,
+      "costUsd": 0.067,
+      "catalogVersion": 1
+    },
+    "imagem-clay-3d": {
+      "at": "2026-12-11T17:01:51.900Z",
+      "attempts": 1,
+      "costUsd": 0.067,
+      "catalogVersion": 1
+    },
+    "imagem-risografia-colagem": {
+      "at": "2026-12-11T17:01:59.642Z",
+      "attempts": 1,
+      "costUsd": 0.067,
+      "catalogVersion": 1
+    },
+    "imagem-blueprint": {
+      "at": "2026-12-11T17:02:08.579Z",
+      "attempts": 1,
+      "costUsd": 0.067,
+      "catalogVersion": 1
+    },
+    "imagem-foto-analogica": {
+      "at": "2026-12-11T17:02:19.555Z",
+      "attempts": 1,
+      "costUsd": 0.067,
+      "catalogVersion": 1
+    },
+    "legenda-impacto": {
+      "at": "2026-12-11T17:02:46.252Z",
+      "attempts": 1,
+      "costUsd": 0,
+      "catalogVersion": 1
+    },
+    "legenda-caixa-limpa": {
+      "at": "2026-12-11T17:02:47.163Z",
+      "attempts": 1,
+      "costUsd": 0,
+      "catalogVersion": 1
+    },
+    "legenda-manchete": {
+      "at": "2026-12-11T17:02:48.086Z",
+      "attempts": 1,
+      "costUsd": 0,
+      "catalogVersion": 1
+    },
+    "legenda-editorial-serifa": {
+      "at": "2026-12-11T17:02:49.070Z",
+      "attempts": 1,
+      "costUsd": 0,
+      "catalogVersion": 1
+    }
+  },
+  "totalCostUsd": 0.536
+}

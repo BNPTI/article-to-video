@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "previewTheme": "A person at a desk deciding which of two paths to take: one path is a tangled maze of paperwork, the other a short clear line to a finish flag.",
+  "presets": [
+    {
+      "id": "low-poly",
+      "nome": "Low poly",
+      "descricao": "Cenas em 3D facetado, poucos polígonos, cores chapadas por face. Lê bem no celular e foge da cara de foto gerada.",
+      "prompt": "Low poly 3D illustration: faceted geometry with clearly visible flat-shaded triangles, no smooth surfaces, no textures. Limited palette of deep indigo #1B1F3B, teal #2EC4B6, warm amber #FF9F1C and off-white #F4F1DE, with one accent per scene. Soft directional light from the upper left, gentle ambient occlusion, long soft shadows. Simple geometric background (gradient sky or plain floor), isometric or three-quarter camera.",
+      "evitar": "photorealism, film grain, smooth subdivision surfaces, busy backgrounds, lens flares, text",
+      "paleta": { "fundo": "#1B1F3B", "tinta": "#F4F1DE", "destaque": "#FF9F1C", "apoio": "#2EC4B6" }
+    },
+    {
+      "id": "ilustracao-editorial",
+      "nome": "Ilustração editorial",
+      "descricao": "Ilustração de revista (estilo New Yorker/Bloomberg): formas simples, metáfora visual forte, textura de grão leve.",
+      "prompt": "Editorial magazine illustration with a strong visual metaphor: flat shapes with subtle grain and halftone texture, slightly exaggerated proportions, confident clean outlines. Palette of navy #14213D, tomato red #E63946, cream #F1FAEE and powder blue #A8DADC. Flat lighting with simple cast shadows, generous negative space, one focal idea per image, characters drawn as stylized anonymous figures.",
+      "evitar": "3D render look, photorealism, glossy gradients, robots or mascots, clutter, text",
+      "paleta": { "fundo": "#14213D", "tinta": "#F1FAEE", "destaque": "#E63946", "apoio": "#A8DADC" }
+    },
+    {
+      "id": "papercraft",
+      "nome": "Papercraft",
+      "descricao": "Diorama de papel recortado em camadas, fotografado de verdade: profundidade, sombras suaves, textura de papel.",
+      "prompt": "Handmade papercraft diorama photographed in a studio: layered cut paper with visible fibers and slightly uneven hand-cut edges, real depth between layers, soft shadows from a single warm key light. Muted palette of sage green, terracotta, mustard and kraft-paper brown on a cream backdrop. Macro lens, shallow depth of field, everything clearly made of paper.",
+      "evitar": "digital vector look, plastic or glossy materials, neon, text, logos",
+      "paleta": { "fundo": "#2B2A26", "tinta": "#F3EDE0", "destaque": "#D9822B", "apoio": "#8BA888" }
+    },
+    {
+      "id": "clay-3d",
+      "nome": "Clay 3D",
+      "descricao": "Massinha/claymation: formas arredondadas com marcas de dedo, simpático e tátil.",
+      "prompt": "Claymation scene: everything sculpted from matte modeling clay with subtle fingerprints and tool marks, rounded chunky shapes, slightly imperfect handmade proportions. Saturated but soft palette of coral #FF6F59, butter yellow #FFD166, mint #06D6A0 and deep blue #118AB2. Soft box lighting, gentle contact shadows, miniature set feeling with tilt-shift depth of field.",
+      "evitar": "glossy plastic, photoreal skin, sharp hard-surface CGI, text",
+      "paleta": { "fundo": "#0B2A3A", "tinta": "#FFF8E7", "destaque": "#FF6F59", "apoio": "#FFD166" }
+    },
+    {
+      "id": "risografia-colagem",
+      "nome": "Risografia e colagem",
+      "descricao": "Impressão risográfica com recortes de foto em meio-tom, cores de tinta sobrepostas e desalinhadas. Cara de zine, nada de IA lisa.",
+      "prompt": "Risograph print collage: cut-out halftone black-and-white photo fragments combined with flat shapes printed in fluorescent pink #FF48B0, teal #00838A and yellow #FFE800, visible misregistration between ink layers, grainy paper texture, overprint where colors overlap. Bold graphic composition with torn paper edges and simple geometric shapes, zine aesthetic.",
+      "evitar": "smooth gradients, glossy 3D, clean photoreal render, readable text or letters",
+      "paleta": { "fundo": "#1A1A1A", "tinta": "#FFFBF0", "destaque": "#FF48B0", "apoio": "#FFE800" }
+    },
+    {
+      "id": "blueprint",
+      "nome": "Blueprint e line art",
+      "descricao": "Desenho técnico em traço fino sobre fundo azul de planta: preciso, conceitual, ótimo para mecanismos.",
+      "prompt": "Technical blueprint line art: thin precise white and pale cyan lines on a deep cobalt blueprint background #0A3D91 with a faint grid, isometric construction drawing style, dimension lines and hatching as decoration (no readable labels), a single element highlighted in warm amber #FFB000. Flat, no shading except line weight, crisp vector precision.",
+      "evitar": "photography, painterly textures, 3D shading, readable text, numbers",
+      "paleta": { "fundo": "#0A3D91", "tinta": "#EAF4FF", "destaque": "#FFB000", "apoio": "#7FD1FF" }
+    },
+    {
+      "id": "foto-analogica",
+      "nome": "Fotografia analógica com grão",
+      "descricao": "Foto de filme 35 mm com grão, cores quentes e imperfeições reais, mais um elemento conceitual físico na cena.",
+      "prompt": "35mm analog film photograph, Kodak Portra 400 look: visible film grain, slightly faded warm colors, soft halation around highlights, natural window light, imperfect real-world details (dust, worn surfaces, cluttered but believable spaces). Documentary framing, slightly off-center composition. Integrate exactly ONE physical conceptual element in the scene (a prop, a paper cutout, a piece of string, a chalk line) that carries the metaphor.",
+      "evitar": "perfect skin, glossy CGI, neon holograms, oversaturated HDR, symmetrical stock-photo look, identifiable faces, text",
+      "paleta": { "fundo": "#1E1A16", "tinta": "#F5EFE6", "destaque": "#E8A33D", "apoio": "#9DB4C0" }
+    }
+  ],
+  "padrao": "ilustracao-editorial"
+}

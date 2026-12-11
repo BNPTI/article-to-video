@@ -1,0 +1,57 @@
+{
+  "name": "article-to-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Transforma um artigo técnico num Short de 45 a 60 s em pt-BR, com portões de revisão humana numa GUI local.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "doctor": "tsx src/cli/doctor.ts",
+    "gui": "tsx gui/server.ts",
+    "video": "tsx src/cli/video.ts",
+    "ingest": "tsx src/steps/01-ingest.ts",
+    "script": "tsx src/steps/02-script.ts",
+    "factcheck": "tsx src/steps/03-factcheck.ts",
+    "idioma": "tsx src/steps/03b-idioma.ts",
+    "pronuncia": "tsx src/steps/03c-pronuncia.ts",
+    "tts": "tsx src/steps/04-tts.ts",
+    "visuals": "tsx src/steps/05-visuals.ts",
+    "render": "tsx src/steps/06-render.ts",
+    "report": "tsx src/steps/07-report.ts",
+    "preset-previews": "tsx src/tools/preset-previews.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.549",
+    "sharp": "^0.35.6",
+    "tsx": "^4.23.15",
+    "turndown": "^7.2.5"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/turndown": "^5.0.6",
+    "typescript": "^7.0.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ]
+  }
+}
